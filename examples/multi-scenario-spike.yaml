@@ -1,0 +1,75 @@
+# INDUS Tester — Example Plan: Multi-Scenario with Spike
+# Simulates a mixed workload with a traffic spike to test system resilience.
+
+name: "multi-scenario-spike"
+
+scenarios:
+  browse-catalog:
+    duration: "90s"
+    think_time: "500ms"
+    profile:
+      type: constant
+      vus: 20
+    steps:
+      - name: "homepage"
+        method: GET
+        url: "http://localhost:8080/"
+        timeout: "5s"
+        tags:
+          page: "home"
+
+      - name: "product-list"
+        method: GET
+        url: "http://localhost:8080/api/products"
+        timeout: "5s"
+        tags:
+          page: "products"
+
+      - name: "product-detail"
+        method: GET
+        url: "http://localhost:8080/api/products/42"
+        timeout: "5s"
+        tags:
+          page: "product-detail"
+
+  checkout-spike:
+    duration: "90s"
+    think_time: "200ms"
+    profile:
+      type: spike
+      base_vus: 5
+      spike_vus: 100
+      spike_at: "30s"
+      spike_duration: "15s"
+    steps:
+      - name: "add-to-cart"
+        method: POST
+        url: "http://localhost:8080/api/cart"
+        timeout: "5s"
+        headers:
+          Content-Type: "application/json"
+        body: '{"product_id": 42, "quantity": 1}'
+
+      - name: "checkout"
+        method: POST
+        url: "http://localhost:8080/api/checkout"
+        timeout: "10s"
+        headers:
+          Content-Type: "application/json"
+        body: '{"payment_method": "card"}'
+
+thresholds:
+  - metric: p95
+    condition: "<"
+    value: 800
+  - metric: error_ratio
+    condition: "<"
+    value: 0.02
+  - metric: p95
+    scenario: "checkout-spike"
+    condition: "<"
+    value: 2000
+  - metric: error_ratio
+    scenario: "checkout-spike"
+    condition: "<"
+    value: 0.05

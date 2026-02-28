@@ -1,0 +1,49 @@
+# INDUS Tester — Example Plan: Ramp-Up Stress Test
+# Gradually increases virtual users to find the breaking point.
+
+name: "ramp-stress-test"
+
+scenarios:
+  api-stress:
+    duration: "120s"
+    think_time: "100ms"
+    profile:
+      type: ramp_up
+      start_vus: 5
+      end_vus: 200
+    steps:
+      - name: "create-order"
+        method: POST
+        url: "http://localhost:8080/api/orders"
+        timeout: "10s"
+        headers:
+          Content-Type: "application/json"
+          Accept: "application/json"
+        body: '{"item": "widget", "quantity": 1}'
+        tags:
+          endpoint: "orders"
+          method: "create"
+
+      - name: "get-order"
+        method: GET
+        url: "http://localhost:8080/api/orders/1"
+        timeout: "5s"
+        headers:
+          Accept: "application/json"
+        tags:
+          endpoint: "orders"
+          method: "get"
+
+thresholds:
+  - metric: p95
+    condition: "<"
+    value: 1000  # p95 < 1s
+  - metric: p99
+    condition: "<"
+    value: 3000  # p99 < 3s
+  - metric: error_ratio
+    condition: "<"
+    value: 0.05  # errors < 5%
+  - metric: rps
+    condition: ">"
+    value: 100   # at least 100 RPS

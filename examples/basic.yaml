@@ -1,0 +1,30 @@
+# INDUS Tester — Example Plan: Basic API Load Test
+# This plan runs a constant load of 10 VUs for 30 seconds against a REST API.
+
+name: "basic-api-test"
+
+scenarios:
+  get-users:
+    duration: "30s"
+    think_time: "200ms"
+    profile:
+      type: constant
+      vus: 10
+    steps:
+      - name: "list-users"
+        method: GET
+        url: "http://localhost:8080/api/users"
+        timeout: "5s"
+        headers:
+          Accept: "application/json"
+        tags:
+          endpoint: "users"
+          method: "list"
+
+thresholds:
+  - metric: p95
+    condition: "<"
+    value: 500   # p95 latency must be < 500ms
+  - metric: error_ratio
+    condition: "<"
+    value: 0.01  # error rate must be < 1%

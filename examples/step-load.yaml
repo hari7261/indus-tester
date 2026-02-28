@@ -1,0 +1,34 @@
+# INDUS Tester — Example Plan: Step Load Profile
+# Increases VUs in discrete steps to identify performance degradation thresholds.
+
+name: "step-load-test"
+
+scenarios:
+  step-api:
+    duration: "120s"
+    think_time: "100ms"
+    profile:
+      type: step
+      start_vus: 10
+      step_vus: 20
+      step_duration: "30s"
+    steps:
+      - name: "health-check"
+        method: GET
+        url: "http://localhost:8080/healthz"
+        timeout: "3s"
+
+      - name: "heavy-query"
+        method: GET
+        url: "http://localhost:8080/api/reports/summary"
+        timeout: "15s"
+        tags:
+          weight: "heavy"
+
+thresholds:
+  - metric: p95
+    condition: "<"
+    value: 2000
+  - metric: error_ratio
+    condition: "<"
+    value: 0.03

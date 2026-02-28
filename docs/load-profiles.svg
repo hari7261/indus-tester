@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,monospace">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <!-- Fill gradients under each line -->
+    <linearGradient id="fillConst" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#388bfd;stop-opacity:0.35"/>
+      <stop offset="100%" style="stop-color:#388bfd;stop-opacity:0.03"/>
+    </linearGradient>
+    <linearGradient id="fillRamp" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3fb950;stop-opacity:0.35"/>
+      <stop offset="100%" style="stop-color:#3fb950;stop-opacity:0.03"/>
+    </linearGradient>
+    <linearGradient id="fillStep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#d29922;stop-opacity:0.35"/>
+      <stop offset="100%" style="stop-color:#d29922;stop-opacity:0.03"/>
+    </linearGradient>
+    <linearGradient id="fillSpike" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f85149;stop-opacity:0.35"/>
+      <stop offset="100%" style="stop-color:#f85149;stop-opacity:0.03"/>
+    </linearGradient>
+    <linearGradient id="fillRampDown" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.35"/>
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.03"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="480" fill="url(#bg2)" rx="12"/>
+  <rect width="900" height="480" fill="none" stroke="#30363d" stroke-width="1.5" rx="12"/>
+
+  <text x="450" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#58a6ff">Load Profile Types — Virtual Users Over Time</text>
+  <text x="450" y="54" text-anchor="middle" font-size="12" fill="#8b949e">Each profile controls how VUs are assigned to agents across the test duration</text>
+  <line x1="60" y1="64" x2="840" y2="64" stroke="#30363d" stroke-width="1"/>
+
+  <!-- ─── Card: Constant ─── -->
+  <rect x="40" y="78" width="156" height="200" rx="8" fill="#161b22" stroke="#388bfd" stroke-width="1.5"/>
+  <text x="118" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#388bfd">constant</text>
+  <!-- axes -->
+  <line x1="58" y1="240" x2="182" y2="240" stroke="#30363d" stroke-width="1"/>
+  <line x1="58" y1="118" x2="58" y2="240" stroke="#30363d" stroke-width="1"/>
+  <!-- Y ticks -->
+  <text x="54" y="122" text-anchor="end" font-size="8" fill="#8b949e">50</text>
+  <text x="54" y="180" text-anchor="end" font-size="8" fill="#8b949e">25</text>
+  <text x="54" y="243" text-anchor="end" font-size="8" fill="#8b949e">0</text>
+  <!-- fill -->
+  <polygon points="58,151 182,151 182,240 58,240" fill="url(#fillConst)"/>
+  <!-- line -->
+  <polyline points="58,151 182,151" stroke="#388bfd" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- dots -->
+  <circle cx="58" cy="151" r="3.5" fill="#388bfd"/>
+  <circle cx="182" cy="151" r="3.5" fill="#388bfd"/>
+  <!-- X label -->
+  <text x="118" y="258" text-anchor="middle" font-size="8.5" fill="#8b949e">duration →</text>
+  <!-- desc -->
+  <text x="118" y="275" text-anchor="middle" font-size="9.5" fill="#c9d1d9">Fixed number of</text>
+  <text x="118" y="288" text-anchor="middle" font-size="9.5" fill="#c9d1d9">VUs throughout.</text>
+  <text x="118" y="258" text-anchor="middle" font-size="8.5" fill="#8b949e">duration →</text>
+  <text x="62" y="112" font-size="9" fill="#388bfd" font-weight="600">vus: 50</text>
+
+  <!-- ─── Card: Ramp Up ─── -->
+  <rect x="210" y="78" width="156" height="200" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="288" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#3fb950">ramp_up</text>
+  <line x1="228" y1="240" x2="352" y2="240" stroke="#30363d" stroke-width="1"/>
+  <line x1="228" y1="118" x2="228" y2="240" stroke="#30363d" stroke-width="1"/>
+  <text x="224" y="122" text-anchor="end" font-size="8" fill="#8b949e">100</text>
+  <text x="224" y="180" text-anchor="end" font-size="8" fill="#8b949e">50</text>
+  <text x="224" y="243" text-anchor="end" font-size="8" fill="#8b949e">0</text>
+  <polygon points="228,232 352,118 352,240 228,240" fill="url(#fillRamp)"/>
+  <polyline points="228,232 352,118" stroke="#3fb950" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="228" cy="232" r="3.5" fill="#3fb950"/>
+  <circle cx="352" cy="118" r="3.5" fill="#3fb950"/>
+  <text x="288" y="258" text-anchor="middle" font-size="8.5" fill="#8b949e">duration →</text>
+  <text x="232" y="240" font-size="8" fill="#3fb950">start: 5</text>
+  <text x="316" y="115" font-size="8" fill="#3fb950">end: 100</text>
+
+  <!-- ─── Card: Ramp Down ─── -->
+  <rect x="380" y="78" width="156" height="200" rx="8" fill="#161b22" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="458" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#8b5cf6">ramp_down</text>
+  <line x1="398" y1="240" x2="522" y2="240" stroke="#30363d" stroke-width="1"/>
+  <line x1="398" y1="118" x2="398" y2="240" stroke="#30363d" stroke-width="1"/>
+  <text x="394" y="122" text-anchor="end" font-size="8" fill="#8b949e">100</text>
+  <text x="394" y="180" text-anchor="end" font-size="8" fill="#8b949e">50</text>
+  <text x="394" y="243" text-anchor="end" font-size="8" fill="#8b949e">0</text>
+  <polygon points="398,118 522,232 522,240 398,240" fill="url(#fillRampDown)"/>
+  <polyline points="398,118 522,232" stroke="#8b5cf6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="398" cy="118" r="3.5" fill="#8b5cf6"/>
+  <circle cx="522" cy="232" r="3.5" fill="#8b5cf6"/>
+  <text x="458" y="258" text-anchor="middle" font-size="8.5" fill="#8b949e">duration →</text>
+  <text x="402" y="115" font-size="8" fill="#8b5cf6">start: 100</text>
+  <text x="480" y="240" font-size="8" fill="#8b5cf6">end: 5</text>
+
+  <!-- ─── Card: Step ─── -->
+  <rect x="550" y="78" width="156" height="200" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+  <text x="628" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#d29922">step</text>
+  <line x1="568" y1="240" x2="692" y2="240" stroke="#30363d" stroke-width="1"/>
+  <line x1="568" y1="118" x2="568" y2="240" stroke="#30363d" stroke-width="1"/>
+  <text x="564" y="122" text-anchor="end" font-size="8" fill="#8b949e">70</text>
+  <text x="564" y="162" text-anchor="end" font-size="8" fill="#8b949e">50</text>
+  <text x="564" y="200" text-anchor="end" font-size="8" fill="#8b949e">30</text>
+  <text x="564" y="243" text-anchor="end" font-size="8" fill="#8b949e">0</text>
+  <!-- step fill -->
+  <polygon points="568,210 598,210 598,240 568,240" fill="url(#fillStep)"/>
+  <polygon points="598,170 632,170 632,240 598,240" fill="url(#fillStep)"/>
+  <polygon points="632,132 662,132 662,240 632,240" fill="url(#fillStep)"/>
+  <polygon points="662,118 692,118 692,240 662,240" fill="url(#fillStep)"/>
+  <!-- step lines -->
+  <polyline points="568,210 598,210 598,170 632,170 632,132 662,132 662,118 692,118" stroke="#d29922" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+  <text x="628" y="258" text-anchor="middle" font-size="8.5" fill="#8b949e">duration →</text>
+  <text x="572" y="208" font-size="7.5" fill="#d29922">10VU</text>
+  <text x="600" y="168" font-size="7.5" fill="#d29922">30VU</text>
+  <text x="634" y="130" font-size="7.5" fill="#d29922">50VU</text>
+  <text x="664" y="116" font-size="7.5" fill="#d29922">70VU</text>
+
+  <!-- ─── Card: Spike ─── -->
+  <rect x="720" y="78" width="156" height="200" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+  <text x="798" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#f85149">spike</text>
+  <line x1="738" y1="240" x2="862" y2="240" stroke="#30363d" stroke-width="1"/>
+  <line x1="738" y1="118" x2="738" y2="240" stroke="#30363d" stroke-width="1"/>
+  <text x="734" y="122" text-anchor="end" font-size="8" fill="#8b949e">200</text>
+  <text x="734" y="195" text-anchor="end" font-size="8" fill="#8b949e">10</text>
+  <text x="734" y="243" text-anchor="end" font-size="8" fill="#8b949e">0</text>
+  <!-- spike fill -->
+  <polygon points="738,227 775,227 775,118 820,118 820,227 862,227 862,240 738,240" fill="url(#fillSpike)"/>
+  <!-- spike line -->
+  <polyline points="738,227 775,227 775,118 820,118 820,227 862,227" stroke="#f85149" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+  <text x="798" y="258" text-anchor="middle" font-size="8.5" fill="#8b949e">duration →</text>
+  <!-- spike labels -->
+  <text x="742" y="225" font-size="7.5" fill="#f85149">base</text>
+  <text x="786" y="116" font-size="7.5" fill="#f85149">spike!</text>
+  <line x1="775" y1="115" x2="775" y2="228" stroke="#f85149" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.5"/>
+  <line x1="820" y1="115" x2="820" y2="228" stroke="#f85149" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.5"/>
+
+  <!-- ─── YAML snippets row ─── -->
+  <text x="450" y="310" text-anchor="middle" font-size="14" font-weight="600" fill="#8b949e">— YAML Configuration Examples —</text>
+  <line x1="60" y1="316" x2="840" y2="316" stroke="#30363d" stroke-width="0.8"/>
+
+  <!-- constant yaml -->
+  <rect x="40" y="325" width="165" height="130" rx="6" fill="#0d1117" stroke="#388bfd" stroke-width="1"/>
+  <text x="52" y="343" font-size="9.5" fill="#8b949e" font-family="monospace">profile:</text>
+  <text x="64" y="356" font-size="9.5" fill="#58a6ff" font-family="monospace">type: <tspan fill="#a5d6ff">constant</tspan></text>
+  <text x="64" y="369" font-size="9.5" fill="#58a6ff" font-family="monospace">vus: <tspan fill="#7ee787">50</tspan></text>
+
+  <!-- ramp yaml -->
+  <rect x="215" y="325" width="165" height="130" rx="6" fill="#0d1117" stroke="#3fb950" stroke-width="1"/>
+  <text x="227" y="343" font-size="9.5" fill="#8b949e" font-family="monospace">profile:</text>
+  <text x="239" y="356" font-size="9.5" fill="#3fb950" font-family="monospace">type: <tspan fill="#a5d6ff">ramp_up</tspan></text>
+  <text x="239" y="369" font-size="9.5" fill="#3fb950" font-family="monospace">start_vus: <tspan fill="#7ee787">5</tspan></text>
+  <text x="239" y="382" font-size="9.5" fill="#3fb950" font-family="monospace">end_vus: <tspan fill="#7ee787">100</tspan></text>
+
+  <!-- step yaml -->
+  <rect x="390" y="325" width="165" height="130" rx="6" fill="#0d1117" stroke="#d29922" stroke-width="1"/>
+  <text x="402" y="343" font-size="9.5" fill="#8b949e" font-family="monospace">profile:</text>
+  <text x="414" y="356" font-size="9.5" fill="#d29922" font-family="monospace">type: <tspan fill="#a5d6ff">step</tspan></text>
+  <text x="414" y="369" font-size="9.5" fill="#d29922" font-family="monospace">start_vus: <tspan fill="#7ee787">10</tspan></text>
+  <text x="414" y="382" font-size="9.5" fill="#d29922" font-family="monospace">step_vus: <tspan fill="#7ee787">20</tspan></text>
+  <text x="414" y="395" font-size="9.5" fill="#d29922" font-family="monospace">step_dur: <tspan fill="#a5d6ff">"30s"</tspan></text>
+
+  <!-- spike yaml -->
+  <rect x="565" y="325" width="165" height="130" rx="6" fill="#0d1117" stroke="#f85149" stroke-width="1"/>
+  <text x="577" y="343" font-size="9.5" fill="#8b949e" font-family="monospace">profile:</text>
+  <text x="589" y="356" font-size="9.5" fill="#f85149" font-family="monospace">type: <tspan fill="#a5d6ff">spike</tspan></text>
+  <text x="589" y="369" font-size="9.5" fill="#f85149" font-family="monospace">base_vus: <tspan fill="#7ee787">10</tspan></text>
+  <text x="589" y="382" font-size="9.5" fill="#f85149" font-family="monospace">spike_vus: <tspan fill="#7ee787">200</tspan></text>
+  <text x="589" y="395" font-size="9.5" fill="#f85149" font-family="monospace">spike_at: <tspan fill="#a5d6ff">"30s"</tspan></text>
+  <text x="589" y="408" font-size="9.5" fill="#f85149" font-family="monospace">spike_dur: <tspan fill="#a5d6ff">"15s"</tspan></text>
+
+  <!-- ramp_down yaml -->
+  <rect x="740" y="325" width="140" height="130" rx="6" fill="#0d1117" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="752" y="343" font-size="9.5" fill="#8b949e" font-family="monospace">profile:</text>
+  <text x="764" y="356" font-size="9.5" fill="#8b5cf6" font-family="monospace">type:</text>
+  <text x="764" y="369" font-size="9.5" fill="#a5d6ff" font-family="monospace"> ramp_down</text>
+  <text x="764" y="382" font-size="9.5" fill="#8b5cf6" font-family="monospace">start_vus: <tspan fill="#7ee787">100</tspan></text>
+  <text x="764" y="395" font-size="9.5" fill="#8b5cf6" font-family="monospace">end_vus: <tspan fill="#7ee787">5</tspan></text>
+
+  <!-- Bottom note -->
+  <text x="450" y="465" text-anchor="middle" font-size="10" fill="#8b949e">VUs are split evenly across all connected agents by the controller scheduler</text>
+</svg>

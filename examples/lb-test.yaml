@@ -1,0 +1,164 @@
+# INDUS Tester — Load Balancer Performance Test Plan
+#
+# This plan tests a load balancer through 4 scenarios running in parallel:
+#   1. Baseline constant load       — confirms normal distribution
+#   2. Ramp-up stress               — finds the LB breaking point
+#   3. Spike test                   — checks LB resilience on sudden burst
+#   4. Step load                    — reveals per-step degradation thresholds
+#
+# Replace "http://your-load-balancer" with your actual LB address.
+
+name: "lb-performance-test"
+
+scenarios:
+
+  # ── Scenario 1: Baseline ────────────────────────────────────────────────────
+  # Constant 20 VUs for 60s. Establishes healthy baseline metrics.
+  # All requests should succeed quickly — any failures here mean the LB is
+  # misconfigured before you even add load.
+  baseline-health:
+    duration: "60s"
+    think_time: "500ms"
+    profile:
+      type: constant
+      vus: 20
+    steps:
+      - name: "health-check"
+        method: GET
+        url: "http://localhost:8080/healthz"
+        timeout: "3s"
+        tags:
+          scenario: "baseline"
+          weight: "light"
+
+      - name: "list-users"
+        method: GET
+        url: "http://localhost:8080/api/users"
+        timeout: "5s"
+        headers:
+          Accept: "application/json"
+        tags:
+          scenario: "baseline"
+          endpoint: "users"
+
+  # ── Scenario 2: Ramp-Up Stress ───────────────────────────────────────────────
+  # VUs grow from 5 → 150 over 60s.
+  # Watch for the latency "knee" — the point where p95 starts climbing sharply.
+  # That is your LB's saturation point.
+  ramp-stress:
+    duration: "60s"
+    think_time: "100ms"
+    profile:
+      type: ramp_up
+      start_vus: 5
+      end_vus: 150
+    steps:
+      - name: "api-products"
+        method: GET
+        url: "http://localhost:8080/api/products"
+        timeout: "10s"
+        headers:
+          Accept: "application/json"
+        tags:
+          scenario: "ramp"
+          endpoint: "products"
+
+      - name: "api-orders"
+        method: POST
+        url: "http://localhost:8080/api/orders"
+        timeout: "10s"
+        headers:
+          Content-Type: "application/json"
+          Accept: "application/json"
+        body: '{"item": "widget", "quantity": 1}'
+        tags:
+          scenario: "ramp"
+          endpoint: "orders"
+
+  # ── Scenario 3: Spike Test ───────────────────────────────────────────────────
+  # Simulates a flash sale / viral event.
+  # Base: 10 VUs → Spike: 200 VUs for 15s → back to 10 VUs.
+  # The LB must handle the burst without dropping connections or timing out.
+  traffic-spike:
+    duration: "60s"
+    think_time: "200ms"
+    profile:
+      type: spike
+      base_vus: 10
+      spike_vus: 200
+      spike_at: "20s"
+      spike_duration: "15s"
+    steps:
+      - name: "checkout"
+        method: POST
+        url: "http://localhost:8080/api/checkout"
+        timeout: "10s"
+        headers:
+          Content-Type: "application/json"
+        body: '{"payment_method": "card"}'
+        tags:
+          scenario: "spike"
+          endpoint: "checkout"
+
+  # ── Scenario 4: Step Load ────────────────────────────────────────────────────
+  # VUs step up: 10 → 30 → 50 → 70 (every 15s).
+  # Identifies the exact VU threshold where p95 or errors cross acceptable limits.
+  step-load:
+    duration: "60s"
+    think_time: "100ms"
+    profile:
+      type: step
+      start_vus: 10
+      step_vus: 20
+      step_duration: "15s"
+    steps:
+      - name: "heavy-report"
+        method: GET
+        url: "http://localhost:8080/api/reports/summary"
+        timeout: "15s"
+        tags:
+          scenario: "step"
+          weight: "heavy"
+
+# ── Thresholds (pass/fail SLA gates) ─────────────────────────────────────────
+# The test fails with exit code 1 if any threshold is breached.
+# Tune these values to match your LB's SLA.
+thresholds:
+  # Global: p95 latency across all scenarios must be < 1s
+  - metric: p95
+    condition: "<"
+    value: 1000
+
+  # Global: error rate must stay < 2%
+  - metric: error_ratio
+    condition: "<"
+    value: 0.02
+
+  # Baseline must be very fast (LB is healthy at low load)
+  - metric: p95
+    scenario: "baseline-health"
+    condition: "<"
+    value: 300
+
+  # Baseline must have near-zero errors
+  - metric: error_ratio
+    scenario: "baseline-health"
+    condition: "<"
+    value: 0.005
+
+  # Spike scenario: LB must keep p95 < 2s even during burst
+  - metric: p95
+    scenario: "traffic-spike"
+    condition: "<"
+    value: 2000
+
+  # Spike scenario: error rate during spike must be < 5%
+  - metric: error_ratio
+    scenario: "traffic-spike"
+    condition: "<"
+    value: 0.05
+
+  # System must sustain at least 50 RPS globally
+  - metric: rps
+    condition: ">"
+    value: 50

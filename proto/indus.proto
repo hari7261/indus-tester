@@ -1,0 +1,202 @@
+syntax = "proto3";
+
+package indus;
+
+option go_package = "github.com/indus-tester/indus-tester/internal/proto";
+
+import "google/protobuf/timestamp.proto";
+
+// ─── Controller ↔ Agent service ─────────────────────────────────────────────
+
+service IndusAgent {
+  // Controller streams commands to agent; agent streams metrics back.
+  rpc RunScenario(stream AgentCommand) returns (stream MetricsBatch);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+}
+
+service IndusController {
+  // CLI → Controller
+  rpc StartRun(StartRunRequest) returns (StartRunResponse);
+  rpc GetRunStatus(RunStatusRequest) returns (RunStatusResponse);
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse);
+  rpc GetReport(ReportRequest) returns (ReportResponse);
+  rpc StreamProgress(StreamProgressRequest) returns (stream RunProgress);
+}
+
+// ─── Enums ──────────────────────────────────────────────────────────────────
+
+enum LoadProfile {
+  CONSTANT   = 0;
+  RAMP_UP    = 1;
+  RAMP_DOWN  = 2;
+  STEP       = 3;
+  SPIKE      = 4;
+}
+
+enum RunState {
+  RUN_PENDING   = 0;
+  RUN_RUNNING   = 1;
+  RUN_FINISHED  = 2;
+  RUN_FAILED    = 3;
+  RUN_ABORTED   = 4;
+}
+
+enum AgentState {
+  AGENT_IDLE        = 0;
+  AGENT_RUNNING     = 1;
+  AGENT_DISCONNECTED = 2;
+}
+
+// ─── Agent Commands ─────────────────────────────────────────────────────────
+
+message AgentCommand {
+  oneof command {
+    AssignScenario assign   = 1;
+    AdjustVUs      adjust   = 2;
+    StopScenario   stop     = 3;
+  }
+}
+
+message AssignScenario {
+  string run_id       = 1;
+  string scenario_name = 2;
+  ScenarioSpec spec    = 3;
+  int32  target_vus    = 4;
+}
+
+message AdjustVUs {
+  string run_id       = 1;
+  string scenario_name = 2;
+  int32  target_vus    = 3;
+}
+
+message StopScenario {
+  string run_id       = 1;
+  string scenario_name = 2;
+}
+
+// ─── Scenario spec (sent to agent) ─────────────────────────────────────────
+
+message ScenarioSpec {
+  string     duration     = 1; // e.g. "60s"
+  LoadProfile profile     = 2;
+  repeated StepSpec steps = 3;
+  string     think_time   = 4; // e.g. "500ms"
+}
+
+message StepSpec {
+  string name    = 1;
+  string method  = 2; // GET, POST, etc.
+  string url     = 3;
+  map<string,string> headers = 4;
+  string body    = 5;
+  string timeout = 6; // e.g. "10s"
+  map<string,string> tags = 7;
+}
+
+// ─── Metrics ────────────────────────────────────────────────────────────────
+
+message MetricsBatch {
+  string   run_id    = 1;
+  string   agent_id  = 2;
+  repeated RequestMetric metrics = 3;
+  int32    active_vus = 4;
+  google.protobuf.Timestamp agent_timestamp = 5;
+}
+
+message RequestMetric {
+  string scenario   = 1;
+  string step       = 2;
+  google.protobuf.Timestamp start_time = 3;
+  int64  duration_ns = 4;
+  int32  status_code = 5;
+  bool   is_error    = 6;
+  map<string,string> tags = 7;
+}
+
+// ─── Heartbeat ──────────────────────────────────────────────────────────────
+
+message HeartbeatRequest {
+  string agent_id  = 1;
+  AgentState state = 2;
+  int32  active_vus = 3;
+}
+
+message HeartbeatResponse {
+  bool ok = 1;
+}
+
+// ─── CLI → Controller ───────────────────────────────────────────────────────
+
+message StartRunRequest {
+  string plan_yaml = 1; // raw YAML content
+}
+
+message StartRunResponse {
+  string   run_id = 1;
+  RunState state  = 2;
+  string   error  = 3;
+}
+
+message RunStatusRequest {
+  string run_id = 1;
+}
+
+message RunStatusResponse {
+  string   run_id      = 1;
+  RunState state       = 2;
+  int32    active_vus  = 3;
+  double   rps         = 4;
+  double   p95_ms      = 5;
+  double   error_ratio = 6;
+  string   elapsed     = 7;
+  repeated ThresholdResult thresholds = 8;
+}
+
+message ListAgentsRequest {}
+
+message ListAgentsResponse {
+  repeated AgentInfo agents = 1;
+}
+
+message AgentInfo {
+  string     agent_id   = 1;
+  string     address    = 2;
+  AgentState state      = 3;
+  int32      active_vus = 4;
+}
+
+message ReportRequest {
+  string run_id = 1;
+  string format = 2; // "json" or "html"
+}
+
+message ReportResponse {
+  string run_id  = 1;
+  bytes  content = 2;
+  string format  = 3;
+}
+
+message StreamProgressRequest {
+  string run_id = 1;
+}
+
+message RunProgress {
+  string   run_id      = 1;
+  RunState state       = 2;
+  int32    active_vus  = 3;
+  double   rps         = 4;
+  double   p95_ms      = 5;
+  double   error_ratio = 6;
+  string   elapsed     = 7;
+  google.protobuf.Timestamp timestamp = 8;
+}
+
+// ─── Threshold ──────────────────────────────────────────────────────────────
+
+message ThresholdResult {
+  string metric    = 1;  // e.g. "p95"
+  string condition = 2;  // e.g. "< 500ms"
+  double value     = 3;
+  bool   passed    = 4;
+}

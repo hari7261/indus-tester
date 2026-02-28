@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: 'indus-controller'
+    static_configs:
+      - targets: ['controller:9090']
+        labels:
+          component: 'controller'
+
+  - job_name: 'indus-agents'
+    static_configs:
+      - targets: ['agent-1:9091', 'agent-2:9091']
+        labels:
+          component: 'agent'

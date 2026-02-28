@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  controller:
+    build:
+      context: .
+      dockerfile: Dockerfile.controller
+    ports:
+      - "50051:50051"
+      - "9090:9090"
+    environment:
+      - AGENTS=agent-1:50052,agent-2:50052
+    command: >
+      --grpc-addr=:50051
+      --metrics-addr=:9090
+      --agents=agent-1:50052,agent-2:50052
+    depends_on:
+      - agent-1
+      - agent-2
+    networks:
+      - indus-net
+
+  agent-1:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    ports:
+      - "50052:50052"
+      - "9091:9091"
+    environment:
+      - AGENT_ID=agent-1
+    command: >
+      --id=agent-1
+      --grpc-addr=:50052
+      --metrics-addr=:9091
+    networks:
+      - indus-net
+
+  agent-2:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    ports:
+      - "50053:50052"
+      - "9092:9091"
+    environment:
+      - AGENT_ID=agent-2
+    command: >
+      --id=agent-2
+      --grpc-addr=:50052
+      --metrics-addr=:9091
+    networks:
+      - indus-net
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9093:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks:
+      - indus-net
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - indus-net
+
+networks:
+  indus-net:
+    driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:

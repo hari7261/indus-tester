@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 740" width="980" height="740" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,monospace">
+  <defs>
+    <linearGradient id="bgS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <marker id="arrS" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrSG" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#3fb950"/>
+    </marker>
+    <marker id="arrSO" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#d29922"/>
+    </marker>
+    <marker id="arrSR" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#f85149"/>
+    </marker>
+    <marker id="arrSP" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#8b5cf6"/>
+    </marker>
+    <marker id="arrSW" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#c9d1d9"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="740" fill="url(#bgS)" rx="12"/>
+  <rect width="980" height="740" fill="none" stroke="#30363d" stroke-width="1.5" rx="12"/>
+
+  <text x="490" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#58a6ff">UML Sequence Diagram — Load Test Execution Flow</text>
+  <text x="490" y="50" text-anchor="middle" font-size="11" fill="#8b949e">Complete lifecycle: Plan submission → Distributed execution → Result reporting</text>
+  <line x1="40" y1="62" x2="940" y2="62" stroke="#30363d" stroke-width="1"/>
+
+  <!-- ────── Lifeline headers ────── -->
+  <!-- CLI: x=110, Controller: x=290, Agent1: x=530, Agent2: x=720, Target: x=890 -->
+
+  <rect x="60" y="72" width="100" height="40" rx="6" fill="#1f6feb" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="110" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">indus-tester</text>
+  <text x="110" y="102" text-anchor="middle" font-size="10" fill="#a5d6ff">CLI</text>
+
+  <rect x="238" y="72" width="106" height="40" rx="6" fill="#238636" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="291" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Controller</text>
+  <text x="291" y="102" text-anchor="middle" font-size="9.5" fill="#7ee787">:50051 (gRPC)</text>
+
+  <rect x="470" y="72" width="100" height="40" rx="6" fill="#9e6a03" stroke="#d29922" stroke-width="1.5"/>
+  <text x="520" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Agent 1</text>
+  <text x="520" y="102" text-anchor="middle" font-size="9.5" fill="#ffd166">:50052</text>
+
+  <rect x="658" y="72" width="100" height="40" rx="6" fill="#9e6a03" stroke="#d29922" stroke-width="1.5"/>
+  <text x="708" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Agent 2</text>
+  <text x="708" y="102" text-anchor="middle" font-size="9.5" fill="#ffd166">:50053</text>
+
+  <rect x="842" y="72" width="100" height="40" rx="6" fill="#b91c1c" stroke="#f85149" stroke-width="1.5"/>
+  <text x="892" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Target</text>
+  <text x="892" y="102" text-anchor="middle" font-size="9.5" fill="#fca5a5">System</text>
+
+  <!-- Lifelines (vertical dashed) -->
+  <line x1="110" y1="112" x2="110" y2="718" stroke="#58a6ff" stroke-width="1" stroke-dasharray="6,4" opacity="0.4"/>
+  <line x1="291" y1="112" x2="291" y2="718" stroke="#3fb950" stroke-width="1" stroke-dasharray="6,4" opacity="0.4"/>
+  <line x1="520" y1="112" x2="520" y2="718" stroke="#d29922" stroke-width="1" stroke-dasharray="6,4" opacity="0.4"/>
+  <line x1="708" y1="112" x2="708" y2="718" stroke="#d29922" stroke-width="1" stroke-dasharray="6,4" opacity="0.4"/>
+  <line x1="892" y1="112" x2="892" y2="718" stroke="#f85149" stroke-width="1" stroke-dasharray="6,4" opacity="0.4"/>
+
+  <!-- ────── Messages ────── -->
+
+  <!-- 1. CLI reads plan YAML (self) -->
+  <rect x="62" y="128" width="96" height="20" rx="3" fill="#1c2128" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="110" y="142" text-anchor="middle" font-size="9" fill="#58a6ff">read plan.yaml</text>
+
+  <!-- 2. CLI → Controller: StartRun -->
+  <line x1="110" y1="164" x2="282" y2="164" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arrS)"/>
+  <rect x="148" y="150" width="100" height="18" rx="3" fill="#161b22"/>
+  <text x="198" y="162" text-anchor="middle" font-size="9.5" fill="#58a6ff" font-weight="600">StartRun(plan YAML)</text>
+
+  <!-- 3. Controller validates plan (self) -->
+  <rect x="243" y="180" width="96" height="20" rx="3" fill="#1c2128" stroke="#3fb950" stroke-width="0.8"/>
+  <text x="291" y="194" text-anchor="middle" font-size="9" fill="#3fb950">validate + parse plan</text>
+
+  <!-- 4. Controller → Agent1: OpenStream -->
+  <line x1="291" y1="218" x2="511" y2="218" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrSG)"/>
+  <rect x="340" y="204" width="128" height="18" rx="3" fill="#161b22"/>
+  <text x="404" y="216" text-anchor="middle" font-size="9.5" fill="#3fb950" font-weight="600">RunScenario stream open</text>
+
+  <!-- 5. Controller → Agent2: OpenStream -->
+  <line x1="291" y1="238" x2="699" y2="238" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrSG)"/>
+  <rect x="450" y="224" width="128" height="18" rx="3" fill="#161b22"/>
+  <text x="514" y="236" text-anchor="middle" font-size="9.5" fill="#3fb950" font-weight="600">RunScenario stream open</text>
+
+  <!-- 6. Controller → Agent1: AssignScenario (send VU count) -->
+  <line x1="291" y1="263" x2="511" y2="263" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrSG)"/>
+  <rect x="330" y="250" width="164" height="18" rx="3" fill="#161b22"/>
+  <text x="412" y="261" text-anchor="middle" font-size="9.5" fill="#3fb950">AssignScenario(scenario, VUs=5)</text>
+
+  <!-- 7. Controller → Agent2: AssignScenario -->
+  <line x1="291" y1="283" x2="699" y2="283" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrSG)"/>
+  <rect x="436" y="270" width="164" height="18" rx="3" fill="#161b22"/>
+  <text x="518" y="281" text-anchor="middle" font-size="9.5" fill="#3fb950">AssignScenario(scenario, VUs=5)</text>
+
+  <!-- 8. Controller → CLI: StartRunResponse(run_id) -->
+  <line x1="291" y1="303" x2="119" y2="303" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrSG)"/>
+  <rect x="148" y="290" width="130" height="18" rx="3" fill="#161b22"/>
+  <text x="213" y="301" text-anchor="middle" font-size="9.5" fill="#3fb950">StartRunResponse(run_id)</text>
+
+  <!-- loop/activation boxes -->
+  <!-- Agent 1 activation box for the test duration -->
+  <rect x="510" y="318" width="20" height="320" rx="2" fill="#9e6a03" opacity="0.35" stroke="#d29922" stroke-width="0.8"/>
+  <rect x="698" y="318" width="20" height="320" rx="2" fill="#9e6a03" opacity="0.35" stroke="#d29922" stroke-width="0.8"/>
+  <rect x="100" y="318" width="20" height="320" rx="2" fill="#1f6feb" opacity="0.35" stroke="#58a6ff" stroke-width="0.8"/>
+  <rect x="281" y="318" width="20" height="320" rx="2" fill="#238636" opacity="0.35" stroke="#3fb950" stroke-width="0.8"/>
+
+  <!-- loop label box -->
+  <rect x="42" y="310" width="56" height="18" rx="3" fill="#238636" opacity="0.8"/>
+  <text x="70" y="322" text-anchor="middle" font-size="9" fill="#fff" font-weight="600">loop [dur]</text>
+
+  <!-- 9. Agent1 → Target: HTTP GET -->
+  <line x1="530" y1="345" x2="883" y2="345" stroke="#d29922" stroke-width="1.8" marker-end="url(#arrSO)"/>
+  <rect x="636" y="333" width="134" height="17" rx="3" fill="#161b22"/>
+  <text x="703" y="344" text-anchor="middle" font-size="9.5" fill="#d29922">HTTP GET /api/users</text>
+
+  <!-- 10. Target → Agent1: 200 OK -->
+  <line x1="883" y1="370" x2="530" y2="370" stroke="#f85149" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrSO)"/>
+  <rect x="658" y="358" width="96" height="16" rx="3" fill="#161b22"/>
+  <text x="706" y="369" text-anchor="middle" font-size="9" fill="#f85149">200 OK (85ms)</text>
+
+  <!-- 11. Agent2 → Target: HTTP GET -->
+  <line x1="718" y1="393" x2="883" y2="393" stroke="#d29922" stroke-width="1.8" marker-end="url(#arrSO)"/>
+  <rect x="720" y="381" width="134" height="17" rx="3" fill="#161b22"/>
+  <text x="787" y="392" text-anchor="middle" font-size="9.5" fill="#d29922">HTTP GET /api/users</text>
+
+  <!-- 12. Target → Agent2: 200 OK -->
+  <line x1="883" y1="415" x2="718" y2="415" stroke="#f85149" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrSO)"/>
+  <rect x="753" y="403" width="96" height="16" rx="3" fill="#161b22"/>
+  <text x="801" y="414" text-anchor="middle" font-size="9" fill="#f85149">200 OK (91ms)</text>
+
+  <!-- 13. Agent1 → Controller: MetricsBatch -->
+  <line x1="510" y1="440" x2="300" y2="440" stroke="#d29922" stroke-width="1.8" marker-end="url(#arrSG)"/>
+  <rect x="336" y="428" width="140" height="17" rx="3" fill="#161b22"/>
+  <text x="406" y="439" text-anchor="middle" font-size="9.5" fill="#d29922">MetricsBatch(samples×N)</text>
+
+  <!-- 14. Agent2 → Controller: MetricsBatch -->
+  <line x1="698" y1="460" x2="300" y2="460" stroke="#d29922" stroke-width="1.8" marker-end="url(#arrSG)"/>
+  <rect x="424" y="448" width="140" height="17" rx="3" fill="#161b22"/>
+  <text x="494" y="459" text-anchor="middle" font-size="9.5" fill="#d29922">MetricsBatch(samples×N)</text>
+
+  <!-- 15. Controller aggregates (self) -->
+  <rect x="243" y="476" width="96" height="20" rx="3" fill="#1c2128" stroke="#3fb950" stroke-width="0.8"/>
+  <text x="291" y="490" text-anchor="middle" font-size="9" fill="#3fb950">aggregate + eval thresholds</text>
+
+  <!-- 16. Controller → CLI: ProgressUpdate -->
+  <line x1="291" y1="510" x2="119" y2="510" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrSG)"/>
+  <rect x="138" y="497" width="130" height="17" rx="3" fill="#161b22"/>
+  <text x="203" y="508" text-anchor="middle" font-size="9.5" fill="#3fb950">ProgressUpdate(snap)</text>
+
+  <!-- 17. CLI renders live table (self) -->
+  <rect x="62" y="524" width="96" height="20" rx="3" fill="#1c2128" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="110" y="538" text-anchor="middle" font-size="9" fill="#58a6ff">render live table</text>
+
+  <!-- repeat note -->
+  <text x="490" y="565" text-anchor="middle" font-size="9.5" fill="#8b949e" font-style="italic">…above repeats every 1s until duration elapses…</text>
+
+  <!-- 18. Duration elapses → Agent1 sends Done -->
+  <line x1="510" y1="580" x2="300" y2="580" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrSG)"/>
+  <rect x="326" y="568" width="150" height="17" rx="3" fill="#161b22"/>
+  <text x="401" y="579" text-anchor="middle" font-size="9.5" fill="#d29922">StreamClose (scenario done)</text>
+
+  <!-- 19. Duration elapses → Agent2 sends Done -->
+  <line x1="698" y1="600" x2="300" y2="600" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrSG)"/>
+  <rect x="430" y="588" width="150" height="17" rx="3" fill="#161b22"/>
+  <text x="505" y="599" text-anchor="middle" font-size="9.5" fill="#d29922">StreamClose (scenario done)</text>
+
+  <!-- 20. Controller final evaluation (self) -->
+  <rect x="243" y="618" width="96" height="20" rx="3" fill="#1c2128" stroke="#3fb950" stroke-width="0.8"/>
+  <text x="291" y="632" text-anchor="middle" font-size="9" fill="#3fb950">final threshold eval</text>
+
+  <!-- 21. Controller → CLI: RunComplete -->
+  <line x1="291" y1="654" x2="119" y2="654" stroke="#3fb950" stroke-width="1.8" marker-end="url(#arrSG)"/>
+  <rect x="134" y="641" width="138" height="17" rx="3" fill="#161b22"/>
+  <text x="203" y="652" text-anchor="middle" font-size="9.5" fill="#3fb950">RunComplete(results, passed)</text>
+
+  <!-- 22. CLI generates report (self) -->
+  <rect x="62" y="670" width="96" height="20" rx="3" fill="#1c2128" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="110" y="684" text-anchor="middle" font-size="9" fill="#58a6ff">generate report</text>
+
+  <!-- 23. CLI exits with code -->
+  <rect x="62" y="698" width="96" height="20" rx="3" fill="#1c2128" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="110" y="712" text-anchor="middle" font-size="9" fill="#7ee787">exit 0 / exit 1</text>
+
+  <!-- End activations -->
+  <line x1="110" y1="718" x2="110" y2="724" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="291" y1="718" x2="291" y2="724" stroke="#3fb950" stroke-width="2"/>
+  <line x1="520" y1="638" x2="520" y2="644" stroke="#d29922" stroke-width="2"/>
+  <line x1="708" y1="638" x2="708" y2="644" stroke="#d29922" stroke-width="2"/>
+  <line x1="892" y1="718" x2="892" y2="724" stroke="#f85149" stroke-width="2"/>
+
+  <!-- End boxes -->
+  <rect x="97" y="724" width="26" height="8" rx="2" fill="#58a6ff"/>
+  <rect x="278" y="724" width="26" height="8" rx="2" fill="#3fb950"/>
+  <rect x="879" y="724" width="26" height="8" rx="2" fill="#f85149"/>
+</svg>

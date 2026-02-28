@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,monospace">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <linearGradient id="cliGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#388bfd"/>
+      <stop offset="100%" style="stop-color:#1f6feb"/>
+    </linearGradient>
+    <linearGradient id="ctrlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3fb950"/>
+      <stop offset="100%" style="stop-color:#238636"/>
+    </linearGradient>
+    <linearGradient id="agentGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#d29922"/>
+      <stop offset="100%" style="stop-color:#9e6a03"/>
+    </linearGradient>
+    <linearGradient id="targetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f85149"/>
+      <stop offset="100%" style="stop-color:#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="obsGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#6d28d9"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#d29922"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f85149"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8b5cf6"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="620" fill="url(#bgGrad)" rx="12"/>
+  <rect width="900" height="620" fill="none" stroke="#30363d" stroke-width="1.5" rx="12"/>
+
+  <!-- Title -->
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#58a6ff">INDUS Tester — System Architecture</text>
+  <text x="450" y="58" text-anchor="middle" font-size="12" fill="#8b949e">Distributed Load Testing Platform</text>
+  <line x1="60" y1="68" x2="840" y2="68" stroke="#30363d" stroke-width="1"/>
+
+  <!-- ───── CLI Box ───── -->
+  <rect x="330" y="85" width="240" height="90" rx="10" fill="url(#cliGrad)" filter="url(#shadow)" opacity="0.92"/>
+  <rect x="330" y="85" width="240" height="90" rx="10" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="450" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">indus-tester CLI</text>
+  <text x="450" y="130" text-anchor="middle" font-size="11" fill="#d0d7de">• Reads test plan YAML</text>
+  <text x="450" y="145" text-anchor="middle" font-size="11" fill="#d0d7de">• Streams live progress</text>
+  <text x="450" y="160" text-anchor="middle" font-size="11" fill="#d0d7de">• Generates HTML / JSON reports</text>
+
+  <!-- CLI → Controller arrow -->
+  <line x1="450" y1="175" x2="450" y2="218" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowBlue)" stroke-dasharray="6,3"/>
+  <rect x="460" y="185" width="100" height="18" rx="4" fill="#161b22"/>
+  <text x="510" y="197" text-anchor="middle" font-size="10" fill="#58a6ff">gRPC StartRun</text>
+
+  <!-- ───── Controller Box ───── -->
+  <rect x="270" y="220" width="360" height="120" rx="10" fill="url(#ctrlGrad)" filter="url(#shadow)" opacity="0.92"/>
+  <rect x="270" y="220" width="360" height="120" rx="10" fill="none" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="450" y="247" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Controller</text>
+  <text x="342" y="268" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Distributes VUs to agents</text>
+  <text x="342" y="283" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Aggregates all metrics</text>
+  <text x="342" y="298" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Evaluates thresholds</text>
+  <text x="560" y="268" text-anchor="middle" font-size="10.5" fill="#d0d7de">• HDR histogram aggregation</text>
+  <text x="560" y="283" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Real-time p50/p90/p95/p99</text>
+  <text x="560" y="298" text-anchor="middle" font-size="10.5" fill="#d0d7de">• CI pass/fail (exit codes)</text>
+  <line x1="450" y1="258" x2="450" y2="330" stroke="#d0d7de" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.3"/>
+  <text x="450" y="318" text-anchor="middle" font-size="10" fill="#adbac7" font-style="italic">gRPC :50051  |  Prometheus :9090</text>
+
+  <!-- Controller → Agent arrows -->
+  <line x1="360" y1="340" x2="215" y2="395" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="450" y1="340" x2="450" y2="395" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="540" y1="340" x2="685" y2="395" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Bidirectional metrics streams labels -->
+  <rect x="70" y="358" width="128" height="16" rx="3" fill="#161b22"/>
+  <text x="134" y="370" text-anchor="middle" font-size="9.5" fill="#3fb950">gRPC stream (bi-dir)</text>
+  <rect x="350" y="358" width="100" height="16" rx="3" fill="#161b22"/>
+  <text x="400" y="370" text-anchor="middle" font-size="9.5" fill="#3fb950">gRPC stream</text>
+  <rect x="606" y="358" width="128" height="16" rx="3" fill="#161b22"/>
+  <text x="670" y="370" text-anchor="middle" font-size="9.5" fill="#3fb950">gRPC stream (bi-dir)</text>
+
+  <!-- ───── Agent Boxes ───── -->
+  <!-- Agent 1 -->
+  <rect x="90" y="395" width="240" height="105" rx="10" fill="url(#agentGrad)" filter="url(#shadow)" opacity="0.92"/>
+  <rect x="90" y="395" width="240" height="105" rx="10" fill="none" stroke="#d29922" stroke-width="1.5"/>
+  <text x="210" y="420" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Agent 1</text>
+  <text x="210" y="438" text-anchor="middle" font-size="10.5" fill="#d0d7de">gRPC :50052  |  Prometheus :9091</text>
+  <text x="210" y="455" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Runs N virtual users (VUs)</text>
+  <text x="210" y="470" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Executes HTTP step sequences</text>
+  <text x="210" y="485" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Streams metrics → controller</text>
+
+  <!-- Agent 2 -->
+  <rect x="330" y="395" width="240" height="105" rx="10" fill="url(#agentGrad)" filter="url(#shadow)" opacity="0.92"/>
+  <rect x="330" y="395" width="240" height="105" rx="10" fill="none" stroke="#d29922" stroke-width="1.5"/>
+  <text x="450" y="420" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Agent 2</text>
+  <text x="450" y="438" text-anchor="middle" font-size="10.5" fill="#d0d7de">gRPC :50053  |  Prometheus :9092</text>
+  <text x="450" y="455" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Runs N virtual users (VUs)</text>
+  <text x="450" y="470" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Executes HTTP step sequences</text>
+  <text x="450" y="485" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Streams metrics → controller</text>
+
+  <!-- Agent N -->
+  <rect x="570" y="395" width="240" height="105" rx="10" fill="url(#agentGrad)" filter="url(#shadow)" opacity="0.92"/>
+  <rect x="570" y="395" width="240" height="105" rx="10" fill="none" stroke="#d29922" stroke-width="1.5"/>
+  <text x="690" y="420" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Agent N</text>
+  <text x="690" y="438" text-anchor="middle" font-size="10.5" fill="#d0d7de">gRPC :5005N  |  Prometheus :909N</text>
+  <text x="690" y="455" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Runs N virtual users (VUs)</text>
+  <text x="690" y="470" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Executes HTTP step sequences</text>
+  <text x="690" y="485" text-anchor="middle" font-size="10.5" fill="#d0d7de">• Streams metrics → controller</text>
+
+  <!-- dotdot between agent 2 and N -->
+  <!-- Agent arrows to target -->
+  <line x1="210" y1="500" x2="330" y2="548" stroke="#f85149" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <line x1="450" y1="500" x2="450" y2="548" stroke="#f85149" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <line x1="690" y1="500" x2="570" y2="548" stroke="#f85149" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- HTTP labels -->
+  <rect x="222" y="513" width="88" height="16" rx="3" fill="#161b22"/>
+  <text x="266" y="525" text-anchor="middle" font-size="9.5" fill="#f85149">HTTP requests</text>
+  <rect x="354" y="513" width="88" height="16" rx="3" fill="#161b22"/>
+  <text x="398" y="525" text-anchor="middle" font-size="9.5" fill="#f85149">HTTP requests</text>
+  <rect x="488" y="513" width="88" height="16" rx="3" fill="#161b22"/>
+  <text x="534" y="525" text-anchor="middle" font-size="9.5" fill="#f85149">HTTP requests</text>
+
+  <!-- ───── Target System ───── -->
+  <rect x="300" y="550" width="300" height="55" rx="10" fill="url(#targetGrad)" filter="url(#shadow)" opacity="0.92"/>
+  <rect x="300" y="550" width="300" height="55" rx="10" fill="none" stroke="#f85149" stroke-width="1.5"/>
+  <text x="450" y="575" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Target System</text>
+  <text x="450" y="594" text-anchor="middle" font-size="11" fill="#fda4af">Load Balancer  |  API  |  Microservices</text>
+
+  <!-- ───── Observability side panel ───── -->
+  <rect x="790" y="220" width="90" height="200" rx="8" fill="url(#obsGrad)" filter="url(#shadow)" opacity="0.88"/>
+  <rect x="790" y="220" width="90" height="200" rx="8" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="835" y="245" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Observability</text>
+  <line x1="797" y1="252" x2="873" y2="252" stroke="#a78bfa" stroke-width="0.8" opacity="0.5"/>
+  <text x="835" y="268" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Prometheus</text>
+  <text x="835" y="282" text-anchor="middle" font-size="9.5" fill="#ddd6fe">:9090/:909N</text>
+  <line x1="797" y1="292" x2="873" y2="292" stroke="#a78bfa" stroke-width="0.8" opacity="0.5"/>
+  <text x="835" y="308" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Structured</text>
+  <text x="835" y="322" text-anchor="middle" font-size="9.5" fill="#ddd6fe">JSON Logs</text>
+  <line x1="797" y1="332" x2="873" y2="332" stroke="#a78bfa" stroke-width="0.8" opacity="0.5"/>
+  <text x="835" y="348" text-anchor="middle" font-size="9.5" fill="#ddd6fe">HTML/JSON</text>
+  <text x="835" y="362" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Reports</text>
+  <line x1="797" y1="372" x2="873" y2="372" stroke="#a78bfa" stroke-width="0.8" opacity="0.5"/>
+  <text x="835" y="388" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Grafana</text>
+  <text x="835" y="402" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Compatible</text>
+
+  <!-- Controller → Observability line -->
+  <line x1="630" y1="290" x2="788" y2="320" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowPurple)"/>
+
+  <!-- Legend -->
+  <rect x="60" y="555" width="220" height="55" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="170" y="572" text-anchor="middle" font-size="10" font-weight="600" fill="#8b949e">Legend</text>
+  <line x1="72" y1="582" x2="90" y2="582" stroke="#58a6ff" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="94" y="586" font-size="9.5" fill="#8b949e">gRPC (control)</text>
+  <line x1="72" y1="595" x2="90" y2="595" stroke="#3fb950" stroke-width="2"/>
+  <text x="94" y="599" font-size="9.5" fill="#8b949e">gRPC bidirectional stream</text>
+  <line x1="160" y1="582" x2="178" y2="582" stroke="#f85149" stroke-width="2"/>
+  <text x="182" y="586" font-size="9.5" fill="#8b949e">HTTP traffic</text>
+  <line x1="160" y1="595" x2="178" y2="595" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="182" y="599" font-size="9.5" fill="#8b949e">Metrics export</text>
+</svg>
